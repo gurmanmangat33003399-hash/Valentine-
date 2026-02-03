@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Be My Valentine 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffd6e8, #fff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  width: 90%;
+  max-width: 420px;
+  z-index: 2;
+}
+
+h1 { color: #e91e63; }
+.tease { color: #ad1457; font-size: 14px; margin-bottom: 20px; }
+
+.buttons {
+  position: relative;
+  height: 140px;
+}
+
+button {
+  padding: 12px 26px;
+  font-size: 18px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#yesBtn {
+  background: #e91e63;
+  color: white;
+}
+
+#noBtn {
+  background: #f8bbd0;
+  color: #880e4f;
+  position: absolute;
+  left: 170px;
+  top: 0;
+}
+
+.result {
+  display: none;
+  margin-top: 20px;
+}
+
+.result img {
+  max-width: 100%;
+  border-radius: 15px;
+}
+
+/* Popup */
+.popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+.popup-content {
+  background: #fff0f6;
+  padding: 25px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 380px;
+  text-align: center;
+}
+
+.popup h2 { color: #e91e63; }
+
+.closeBtn {
+  margin-top: 15px;
+  background: #e91e63;
+  color: white;
+  padding: 10px 22px;
+  border-radius: 20px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Hearts */
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  font-size: 22px;
+  animation: float 4s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Will you be my Valentine? 💕</h1>
+  <div class="tease">Careful… one button has trust issues 😏</div>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 🙈</button>
+  </div>
+
+  <div class="result" id="result">
+    <h2>Good choice ❤️</h2>
+    <img src="https://i.imgflip.com/4/3vzej.jpg">
+    <p style="color:#ad1457;">Congratulations. You chose Gurman 😌</p>
+  </div>
+</div>
+
+<!-- Love Letter -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <h2>💌 For My Love</h2>
+    <p>
+      Hey my love,<br><br>
+      I knew you’d press <b>Yes</b>.
+      You’re smart, beautiful, and clearly have excellent taste 😏<br><br>
+      Thank you for choosing me —
+      for my jokes, my mood swings, and my love that’s only growing.<br><br>
+      Happy Valentine’s Day ❤️<br><br>
+      Love,<br>
+      <b>Gurman</b>
+    </p>
+    <button class="closeBtn" onclick="closePopup()">Okayyy ❤️</button>
+  </div>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const result = document.getElementById("result");
+const popup = document.getElementById("popup");
+const music = document.getElementById("music");
+
+let noScale = 1;
+
+function moveNo() {
+  const x = Math.random() * 220;
+  const y = Math.random() * 90;
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+  noScale -= 0.1;
+  noBtn.style.transform = `scale(${noScale})`;
+
+  if (noScale < 0.4) {
+    alert("Nice try 😌 Just press YES.");
+  }
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+yesBtn.addEventListener("click", () => {
+  music.play();
+  result.style.display = "block";
+  yesBtn.style.display = "none";
+  noBtn.style.display = "none";
+  createHearts();
+  setTimeout(() => popup.style.display = "flex", 800);
+});
+
+function closePopup() {
+  popup.style.display = "none";
+  setTimeout(() => {
+    alert("PS: You’re officially stuck with me forever 😈❤️");
+  }, 500);
+}
+
+function createHearts() {
+  const hearts = document.getElementById("hearts");
+  for (let i = 0; i < 35; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDelay = Math.random() * 3 + "s";
+    hearts.appendChild(heart);
+  }
+}
+</script>
+
